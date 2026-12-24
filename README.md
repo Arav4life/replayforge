@@ -44,6 +44,35 @@ npm run dist:win
 
 Electron Builder writes the per-user NSIS installer to `dist/`. FFmpeg is bundled with the app; no separate cloud service or subscription is required.
 
+## Install on your Windows laptop
+
+You can build the installer yourself on a Windows x64 laptop:
+
+1. Install the current **Node.js LTS** release from [nodejs.org](https://nodejs.org/), using the installer's default options.
+2. Download this repository using **Code → Download ZIP** on GitHub and extract the ZIP. Alternatively, if Git is installed, clone it in PowerShell:
+
+   ```powershell
+   git clone https://github.com/Arav4life/replayforge.git
+   ```
+
+3. Open PowerShell in the extracted `replayforge` folder. In File Explorer, open that folder, click the address bar, type `powershell`, and press Enter.
+4. Install dependencies:
+
+   ```powershell
+   npm install
+   ```
+
+5. Build the installer:
+
+   ```powershell
+   npm run dist:win
+   ```
+
+6. Open the project's `dist` folder and run the ReplayForge Setup `.exe`. Follow the installer prompts.
+7. Launch ReplayForge, select your game from **Capture window**, and start the buffer. After it has captured for about 30 seconds, press **F8** to save a clip.
+
+Clips are saved under **Videos\ReplayForge\Clips**. Capture size depends on what Windows reports for the selected window, and some games or anti-cheat software may block capture.
+
 ## Capture notes
 
 - Capture size follows the selected window's reported dimensions. For example, a 1440p game window can be captured at 1440p even if the primary monitor is 1080p.
