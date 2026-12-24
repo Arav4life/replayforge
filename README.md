@@ -1,40 +1,57 @@
 # ReplayForge
 
-ReplayForge is an independently designed, local-first Windows gameplay clipper. It continuously keeps a short rolling replay buffer, saves the previous 30 seconds when you press **F8**, and stores MP4 clips on your PC. It does not use cloud storage, accounts, subscriptions, or a hosted database.
+**Your best game moments, saved locally.**
 
-## What this starter does
+ReplayForge is a small, local-first Windows app for clipping gameplay. Pick a running window, let the replay buffer run, and press **F8** when something worth keeping happens. ReplayForge saves the previous 30 seconds as an MP4 you can preview or take into your editor.
 
-- Lets you select a running window and captures its reported native size rather than resizing to the primary monitor.
-- Keeps a rolling local WebM buffer while that window is selected; F8 or the in-app button saves the previous 30 seconds.
-- Captures Windows system audio when the selected capture source provides it; the app shows whether audio is present.
-- Exports MP4 and tries available H.264 encoders in this order: NVIDIA NVENC, AMD AMF, Intel Quick Sync, then CPU-based x264.
-- Saves clips under your Windows **Videos\\ReplayForge\\Clips** folder and provides local previews.
-- Keeps the short replay buffer under the app's local user-data folder.
-- Packages as a per-user Windows installer with Electron Builder.
+No account. No uploads. No subscription.
 
-Capture resolution follows the selected window's reported size; this app does not scale it to match the primary display or upscale lower-resolution footage. For example, a 1440p game window on a 1080p primary monitor can be captured at the window's native 1440p size. High-resolution capture and MP4 encoding are resource-intensive.
+## What it does
 
-## Build the Windows installer
+- **Pick a window:** Select the game or other running window to capture.
+- **Keep the moment:** Press **F8** or click **Clip last 30 sec** to save the rolling replay.
+- **Capture at the window's size:** The app uses the dimensions reported for the selected window; it does not force the primary monitor's resolution or upscale smaller video.
+- **Preview and find clips:** Browse local MP4s in the app or open the clips folder.
+- **Stay local:** Buffer and clips are stored on your PC. There is no cloud service or hosted database.
+- **Use available hardware:** MP4 export tries supported NVIDIA, AMD, or Intel H.264 encoders, then falls back to CPU encoding.
 
-Build on a Windows x64 machine so `ffmpeg-static` installs the Windows FFmpeg binary:
+Clips are saved to:
+
+```text
+Videos\ReplayForge\Clips
+```
+
+The temporary replay buffer lives in ReplayForge's local application data and is pruned as it rolls forward.
+
+## Run it
+
+Use **Windows x64** for capture and installer testing. Install a current Node.js LTS release, then from the project folder run:
 
 ```powershell
 npm install
 npm start
+```
+
+The first 30 seconds after starting a capture are needed to fill the replay buffer. Choose a window, start the buffer, and check the displayed capture dimensions before recording.
+
+## Build a Windows installer
+
+Build on Windows so the packaged FFmpeg binary matches the target platform:
+
+```powershell
 npm run dist:win
 ```
 
-The installer is written to `dist/`. The packaged app includes FFmpeg; no separate cloud service or subscription is needed.
+Electron Builder writes the per-user NSIS installer to `dist/`. FFmpeg is bundled with the app; no separate cloud service or subscription is required.
 
-## Current limitations
+## Capture notes
 
-- Window capture uses Electron's Windows desktop-capture source. Some fullscreen-exclusive games, protected content, and anti-cheat software may block capture; test with the specific game. HDR preservation and microphone selection are not handled yet.
-- Capture size depends on the dimensions exposed by Windows for the selected window. Check the in-app size readout to confirm the resolution before recording.
-- The F8 hotkey is fixed for this initial version. If another application owns it, the app reports that and the in-app clip button remains available.
-- The replay buffer needs about 30 seconds to warm up before the first full-length clip can be saved.
-- The temporary replay buffer writes locally and can use several hundred megabytes during high-bitrate 1440p/4K capture.
-- Windows capture and the generated installer must be verified on a Windows PC; this scratch workspace is only providing the exportable source files.
+- Capture size follows the selected window's reported dimensions. For example, a 1440p game window can be captured at 1440p even if the primary monitor is 1080p.
+- High-resolution capture and MP4 encoding need substantial GPU/CPU resources and local disk space.
+- Some fullscreen-exclusive games, protected content, or anti-cheat software may block window capture. Capture behavior depends on the game and Windows.
+- System audio is included only when Windows provides it for the selected capture source. Microphone selection and HDR preservation are not implemented.
+- This project has not yet been validated against a range of Windows PCs or games.
 
 ## Privacy
 
-Clips are written locally. The app contains no sign-in, telemetry, upload, or account integration.
+ReplayForge has no sign-in, telemetry, upload, or account integration. Your clips stay in the local folder above.
