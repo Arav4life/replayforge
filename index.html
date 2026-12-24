@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self' file: blob:"
+    >
+    <title>ReplayForge</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+          <div>
+            <div class="brand-name">ReplayForge</div>
+            <div class="brand-caption">YOUR LOCAL GAME REPLAYS</div>
+          </div>
+        </div>
+
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav-item active" id="nav-library">
+          <span class="nav-icon">▤</span> Clip library
+        </button>
+        <div class="sidebar-spacer"></div>
+        <div class="storage-card">
+          <div class="storage-dot"></div>
+          <div>
+            <div class="storage-title">Saved on this PC</div>
+            <div class="storage-copy">No account. No cloud.</div>
+          </div>
+        </div>
+        <div class="sidebar-footer">REPLAYFORGE · PERSONAL EDITION</div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumb">Library <span>/</span> Clips</div>
+          <button class="text-button" id="open-folder">Open clips folder <span>↗</span></button>
+        </header>
+
+        <section class="content">
+          <div class="intro">
+            <div class="eyebrow"><span class="live-dot"></span> INSTANT REPLAY</div>
+            <h1>Keep the moments<br><span>worth keeping.</span></h1>
+            <p class="intro-copy">Choose a game window. Keep a rolling 30-second replay buffer, ready when you are. Clips stay right here on your PC.</p>
+          </div>
+
+          <section class="capture-card" aria-label="Replay buffer">
+            <div class="capture-top">
+              <div class="capture-label">
+                <span class="capture-indicator" id="capture-indicator"></span>
+                <span id="capture-status">Checking capture...</span>
+              </div>
+              <span class="hotkey-chip"><kbd>F8</kbd></span>
+            </div>
+            <div class="capture-body">
+              <div>
+                <div class="capture-title">Replay buffer</div>
+                <div class="capture-subtitle" id="capture-detail">Starting local capture service</div>
+              </div>
+              <button class="clip-button" id="clip-now"><span>●</span> Clip last 30 sec</button>
+            </div>
+            <div class="window-picker">
+              <label for="window-select">Capture window</label>
+              <select id="window-select" aria-label="Choose a window to capture">
+                <option value="">Choose a running window...</option>
+              </select>
+              <button class="refresh-button" id="refresh-windows" title="Refresh windows" aria-label="Refresh windows">↻</button>
+              <span class="resolution-label" id="resolution-label"></span>
+            </div>
+            <div class="capture-bottom">
+              <span><span class="check-mark">✓</span> Local capture</span>
+              <span><span class="check-mark">✓</span> Native window resolution</span>
+              <button class="link-button" id="toggle-buffer">Stop buffer</button>
+            </div>
+          </section>
+
+          <div class="library-heading">
+            <div>
+              <h2>Your clips <span class="count-pill" id="clip-count">0</span></h2>
+              <p>Saved locally · MP4 · Ready for your editor</p>
+            </div>
+            <button class="refresh-button" id="refresh-clips" title="Refresh clips" aria-label="Refresh clips">↻</button>
+          </div>
+
+          <div class="error-banner" id="error-banner" role="alert" hidden></div>
+          <div class="clip-grid" id="clip-grid"></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon">◷</div>
+            <h3>No clips yet</h3>
+            <p>When something great happens, press <kbd>F8</kbd> or use the button above.<br>Your saved replays will show up here.</p>
+          </div>
+          <div class="footer-note">Capture uses the selected window's native size and does not scale it to your monitor. High-resolution recording uses extra system resources. Some protected or anti-cheat games may block capture.</div>
+        </section>
+      </main>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
